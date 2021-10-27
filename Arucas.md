@@ -97,6 +97,11 @@ There are 6 variable types that this language supports:
 - This is used to loop while evaluating a conditional statement
 - Example: `while (true) { print("This infinite loop with crash"); }`
 
+### `foreach`
+
+- This is used to iterate the values in a list
+- Example: `list = [1, 2, 3, 4]; number = 0; foreach(listValue : list) { number = number + listValue; }`
+
 ### `continue`
 
 - This keyword is used to return to the top of the loop in a `while` loop
