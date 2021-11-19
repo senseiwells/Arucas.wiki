@@ -1,3 +1,4 @@
+
 # Welcome to the Arucas wiki!
 
 ### What is Arucas? 
@@ -9,8 +10,7 @@ much of the syntax and logic to work with Java and optimised a lot of the code.
 
 The main purpose of this language was for my Minecraft mod which can be found [here](https://github.com/senseiwells/EssentialClient).
 
-The syntax is very similar to Java, [here](https://cdn.discordapp.com/attachments/559400132710236160/894015460360749056/arucas.xml)
-is a link to syntax highlighting for NotePad++ 
+The syntax is very similar to Java.
 
 ##
 
@@ -20,7 +20,7 @@ is a link to syntax highlighting for NotePad++
 
 There are 6 variable types that this language supports:
 
-`Double` - This stores floating point numbers, can store integers too
+`Number` - This stores floating point numbers, can store integers too
 
 `String` - This stores any text
 
@@ -28,9 +28,12 @@ There are 6 variable types that this language supports:
 
 `Functions` - This can store a function as a variable
 
+`List` - This can store a list of any other values that the language supports
+
+`Maps` - This can store keys and values of any other value type
+
 `Null` - This just means that there is no value
 
-`List` - This can store a list of any other values that the language supports
 
 ## Basic Operators:
 
@@ -71,9 +74,9 @@ There are 6 variable types that this language supports:
 
 ### `fun`
 
-- This is used for defining functions, or for defining lambdas
+- This is used for defining functions, or for defining lambdas. 
 - Example: 
-  - `fun foo(bar) { print(bar); }`
+  - `fun foo(bar) { print(bar); } foo("hi");`
   - `fun () { print("this is a lambda"); }`
 
 ### `return`
@@ -114,7 +117,8 @@ There are 6 variable types that this language supports:
 
 ### `{`
 
-- This is used to create a scope block that can contain multiple lines
+- This is used to create a scope block that can contain multiple lines, you can also have empty scopes.
+- Anything defined inside a scope can only be accessed within the scope, unless for example a variable is defined outside of the scope and you assign it inside the scope it will assign to the variable outside the scope.
 - Example: `fun example() { print("foo"); print("bar"); print("baz"); }`
 
 ### `}`
@@ -134,7 +138,7 @@ There are 6 variable types that this language supports:
 
 ## Basic Functions:
 
-These are the functions that Acuras Supports:
+These are the functions that Arucas Supports:
 
 Anything inside brackets are parameters and these values are used in the function to perform an action
 
@@ -143,7 +147,7 @@ All functions can Throw an error if you input the incorrect Value type
 ### `run(filePath)`
 
 - This is used to run a `.acuras` file, you can use one script to run other scripts
-- Parameter - StringValue - as a file path 
+- Parameter - String- as a file path 
 - Example: `run("E:/foo/bar.acuras");`
 
 ### `stop()`
@@ -151,11 +155,11 @@ All functions can Throw an error if you input the incorrect Value type
 - This is used to stop a program
 - Example: `stop();`
 
-### `debug(boolean)`
+### `sleep(milliseconds)`
 
-- This is used to enable debug mode, which just prints all returns to console
-- Parameter - BooleanValue
-- Example: `debug(true);`
+- This pauses your program for set amount of ms
+- Parameter - Number- any number that you want to sleep for in ms
+- Example: `sleep(1000);`
 
 ### `print(value)`
 
@@ -163,139 +167,248 @@ All functions can Throw an error if you input the incorrect Value type
 - Parameter - Value - any value that you want to print
 - Examples: `print("Hello World");`, `print(90);`
 
-### `sleep(milliseconds)`
+### `input(prompt)`
 
-- This pauses your program for set amount of ms
-- Parameter - NumberValue - any number that you want to sleep for in ms
-- Example: `sleep(1000);`
+- This is used to take an input from the user in the console
+- Parameter - String, the prompt you want to send the user for their input
+- Example: `input("What's your name? ");`
+
+### `debug(boolean)`
+
+- This is used to enable debug mode, which just prints all returns to console
+- Parameter - Boolean
+- Example: `debug(true);`
+
+### `suppressDeprecated(boolean)`
+
+- This is used to suppress deprecation warning printing
+- Parameter - Boolean
+- Example: `suppressDeprecated(true);`
 
 ### `random(bound)`
 
 - This gets a pseudo random integer between 0 and the bound
-- Parameter - NumberValue - the max number you want
-- Returns NumberValue: `5`
+- Parameter - Number- the max number you want
+- Returns Number: `5`
 - Example: `random(10);`
 
-### `round(number)`
+### `getTime()`
 
-- This rounds a number to the nearest integer
-- Parameter - NumberValue - any number that you want to round
-- Returns NumberValue: `100`
-- Example: `round(99.9);`
+- This gets the current time as a string
+- Returns Number: `00:18:00`
+- Example: `getTime();`
 
-### `roundUp(number)`
+### `getDirectory()`
 
-- This rounds a number up to the next integer
-
-- Returns NumberValue: `1`
-- Example: `roundUp(0.1);`
-
-### `roundDown(number)`
-
-- This rounds a number down to the next integer
-- Parameter - NumberValue - any number that you want to round down
-- Returns NumberValue: `0`
-- Example: `roundDown(0.9);`
-
-### `modulus(num1, num2)`
-
-- This returns the remainder of num1/num2
-- Parameters - NumberValue, NumberValue - the number that you to be divided, the number you want it to be divided by
-- Returns NumberValue: `1`
-- Example: `modulus(9, 2);`
+- This will get the current directory that the program is running in
+- Returns String: `"C:/Java/Arucas"`
+- Example: `getTime();`
 
 ### `len(value)`
 
 - Returns the length of a value passed in, works with strings and lists
-- Parameter - StringValue/ListValue - any string or list
-- Returns NumberValue `34`
+- Parameter - String/List/Map - any string or list or map
+- Returns Number: `34`
 - Example: `len("What is the length of this string?");`
+
+### `runThreaded(function, parameters)`
+
+- This will run a function on a separate thread
+- Parameters - Function, List - any function or lambda, a list of parameters (empty list if no parameters)
+- Examples: `runThreaded(fun(){ print("cool"); }, []);`, `runThreaded(fun(thing){ print(thing); }, ["cool"]`
+
+### `readFile(path)`
+
+- This will read the contents of a file
+- Parameter - String - the path of the file
+- Returns String: `"Hi, this was written in a file!"`
+- Throws: `"There was an error reading the file: ..."`
+- Example: `readFile(getDirectory() + "/cool.arucas");`
+
+### `writeFile(path, string)`
+
+- This will write a string to a file
+- Parameters - String, String - the path of the file, the string that you want to write
+- Throws: `"There was an error writing the file: ..."`
+
+### `sin(value)`
+
+- This is the sine function
+- Parameter - Number - any number (in radians)
+- Returns Number: `5`
+- Example: `pi = 3.1415926; length = sin(pi/2);` 
+
+### `cos(value)`
+
+- This is the cosine function
+- Parameter - Number - any number (in radians)
+- Returns Number: `5`
+- Example: `pi = 3.1415926; length = cos(pi/2);` 
+
+### `tan(value)`
+
+- This is the tangent function, or (sinθ/cosθ)
+- Parameter - Number - any number (in radians)
+- Returns Number: `5`
+- Example: `pi = 3.1415926; length = tan(pi/2);` 
+
+### `arcsin(value)`
+
+- This is the inverse sine function
+- Parameter - Number - any number (in radians)
+- Returns Number: `1.570796`
+- Example: `angle = arcsin(4/5);` 
+
+### `arccos(value)`
+
+- This is the inverse cosine function
+- Parameter - Number - any number (in radians)
+- Returns Number: `1.570796`
+- Example: `angle = arccos(4/5);` 
+
+### `arctan(value)`
+
+- This is the inverse tangent function
+- Parameter - Number - any number (in radians)
+- Returns Number: `1.570796`
+- Example: `angle = arctan(4/5);` 
+
+### `cosec(value)`
+
+- This is (1/sinθ)
+- Parameter - Number - any number (in radians)
+- Returns Number: `5`
+- Example: `pi = 3.1415926; angle = cosec(pi/2);` 
+
+### `sec(value)`
+
+- This is (1/cosθ)
+- Parameter - Number - any number (in radians)
+- Returns Number: `5`
+- Example: `pi = 3.1415926; angle = sec(pi/2);` 
+
+### `cot(value)`
+
+- This is (cosθ/sinθ)
+- Parameter - Number - any number (in radians)
+- Returns Number: `5`
+- Example: `pi = 3.1415926; angle = cot(pi/2);` 
+
+## Member Functions
+
+Member functions are functions that you call off of other values, for example: `"this is a string".uppercase();`
+
+### Global Member Functions:
+
+These are member functions that apply to all values
+
+### `instanceOf(valueType)`
+
+- This allows you to check if a value is an instance of a ValueType
+- Parameter - String - name of a value
+- Returns Boolean: `false`
+- Example: `str = "string"; if (str.instanceOf("String")) { print("This is a string!"); }`
+
+### `copy()`
+
+- This allows you to copy a value
+- Returns - Any value - the value that you want to copy
+- Example: `list = [1, 2]; newList = list.copy();`
+
+### `toString()`
+
+- This converts the current value into a string
+- Returns - String - the string representation of that value
+- Examples: `numberString = 9.toString();`, `listString = [1, 2, 3].toString();`
+
+### String Member Functions
+
+### Number Member Functions
+
+### List Member Functions
+
+### Map Member Functions
+
 
 ### `replaceAll(string, regex, replacement)`
 
 - Returns a string that has had a regex been replaced
-- Parameters - StringValue, StringValue, StringValue - the string you want to modify, the regex, the replacement
+- Parameters - String, String, String - the string you want to modify, the regex, the replacement
 - Example: `randomString = "this/is/random"; randomString = replaceAll(randomString, "/", " ");`
 
 ### `uppercase(string)`
 
 - Returns the string but uppercase
-- Parameter - StringValue - the string that you want to be converted
+- Parameter - String - the string that you want to be converted
 - Example: `randomString = "this is random"; randomString = uppercase(randomString);`
 
 ### `lowercase(string)`
 
 - Returns the string but lowercase
-- Parameter - StringValue - the string that you want to be converted
+- Parameter - String - the string that you want to be converted
 - Example: `randomString = "THiS iS rANdOm"; randomString = lowercase(randomString);`
 
 
 ### `stringToList(string)`
 
 - Returns a list of characters from the string
-- Parameter - StringValue - any string
-- Returns ListValue: `["s", "t", "r", "i", "n", "g", " ", "T", "o", " ", "L", "i", "s", "t"]`
+- Parameter - String - any string
+- Returns List: `["s", "t", "r", "i", "n", "g", " ", "T", "o", " ", "L", "i", "s", "t"]`
 - Example: `stringToList("stringToList");`
 
 ### `stringOf(value)`
 
 - Returns string of whatever value input
 - Parameter - Value - any value that you want a string of
-- Returns StringValue: `"9008"`
+- Returns String: `"9008"`
 - Example: `stringOf(9008);`
 
 ### `numberOf(string)`
 
 - Returns number of a string
-- Parameter - StringValue - a number that is in string form
-- Returns NumberValue: `8892`
+- Parameter -  String - a number that is in string form
+- Returns Number: `8892`
 - Example: `numberOf("8892");`
-
-### `getTime()`
-
-- This gets the current time as a string
-- Returns NumberValue: `00:18`
-- Example: `getTime();`
 
 ### `isNumber(value)`
 
 - This returns a boolean based on whether value is a number
 
-- Returns BooleanValue: `false`
+- Returns Boolean: `false`
 - Example: `isNumber("this is not a number");`
 
 ### `isString(value)`
 
 - This returns a boolean based on whether value is a string
 - Parameter - Value - any value 
-- Returns BooleanValue: `true`
+- Returns Boolean: `true`
 - Example: `isString("this is a string");`
 
 ### `isBoolean(value)`
 
 - This returns a boolean based on whether value is a boolean
 - Parameter - Value - any value 
-- Returns BooleanValue: `false`
+- Returns Boolean: `false`
 - Example: `isBoolean(80);`
 
 ### `isFunction(value)`
 
 - This returns a boolean based on whether value is a function
 - Parameter - Value - any value 
-- Returns BooleanValue: `false`
+- Returns Boolean: `false`
 - Example: `isFunction(false);`
 
 ### `isList(value)`
 
 - This returns a boolean based on whether value is a list
 - Parameter - Value - any value 
-- Returns BooleanValue: `false`
+- Returns Boolean: `false`
 - Example: `isList(null);`
 
 ### `getIndex(list, index)`
 
 - This is a list variable specific function, it returns the value at index of a list, index starts at 0
-- Parameters - ListValue, NumberValue - the list you want the index of, the index you want
+- Parameters - List, Number- the list you want the index of, the index you want
 - Returns Value: `"foo"`
 - Throws `"Parameter 2 is out of bounds"`
 - Example: `var stringList = ["foo", "bar", "baz"]; getIndex(stringList, 0);`
@@ -303,7 +416,7 @@ All functions can Throw an error if you input the incorrect Value type
 ### `removeIndex(list, index)`
 
 - This is a list variable specific function, it removes a value from a list at index
-- Parameters - ListValue, NumberValue - the list you want to remove the index of, the index you want to remove
+- Parameters - List, Number- the list you want to remove the index of, the index you want to remove
 - Returns Value: `"foo"`
 - Throws `"Parameter 2 is out of bounds"`
 - Example: `var stringList = ["foo", "bar", "baz"]; removeIndex(stringList, 0);`
@@ -311,14 +424,14 @@ All functions can Throw an error if you input the incorrect Value type
 ### `append(list, value)`
 
 - This is a list variable specific function, it allows you to add a value to a list
-- Parameters - ListValue, Value - the list you want to append to, the value you want to append
+- Parameters - List, Value - the list you want to append to, the value you want to append
 - Example: `var list = []; append(list, 3.14159);`
 
 ### `concat(list, otherList)`
 
 - This is a list variable specific function, it allows you to concatenate two lists
-- Parameters - ListValue, ListValue - a list you want to concatenate, another list you want to concatenate
-- Returns ListValue: `["foo", "bar", "baz"]`
+- Parameters - List, List - a list you want to concatenate, another list you want to concatenate
+- Returns List: `["foo", "bar", "baz"]`
 - Example: `var list1 = ["foo"]; var list2 = ["bar", "baz"]; concat(list1, list2);`
 ##
 
