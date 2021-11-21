@@ -87,7 +87,7 @@ There are 6 variable types that this language supports:
 ### `if`
 
 - This is used to evaluate a conditional statement
-- Examples: `if(true) { print("bar"); }`
+- Examples: `if (true) { print("bar"); }`
 
 ### `else`
 
@@ -103,7 +103,7 @@ There are 6 variable types that this language supports:
 ### `foreach`
 
 - This is used to iterate the values in a list
-- Example: `list = [1, 2, 3, 4]; number = 0; foreach(listValue : list) { number = number + listValue; }`
+- Example: `list = [1, 2, 3, 4]; number = 0; foreach (listValue : list) { number = number + listValue; }`
 
 ### `continue`
 
@@ -588,8 +588,8 @@ while (true) {
                 throwRuntimeError("");  
         }  
         catch (e) {
-	        print("That is an invalid age!");
-	        continue;
+	    print("That is an invalid age!");
+	    continue;
         }
         break;  
     }  
