@@ -1,4 +1,5 @@
 
+
 # Welcome to the Arucas wiki!
 
 ### What is Arucas? 
@@ -147,7 +148,7 @@ All functions can Throw an error if you input the incorrect Value type
 ### `run(filePath)`
 
 - This is used to run a `.acuras` file, you can use one script to run other scripts
-- Parameter - String- as a file path 
+- Parameter - String: as a file path 
 - Example: `run("E:/foo/bar.acuras");`
 
 ### `stop()`
@@ -158,140 +159,140 @@ All functions can Throw an error if you input the incorrect Value type
 ### `sleep(milliseconds)`
 
 - This pauses your program for set amount of ms
-- Parameter - Number- any number that you want to sleep for in ms
+- Parameter - Number: any number that you want to sleep for in ms
 - Example: `sleep(1000);`
 
 ### `print(value)`
 
 - This is used to print a string value to console
-- Parameter - Value - any value that you want to print
+- Parameter - Value: any value that you want to print
 - Examples: `print("Hello World");`, `print(90);`
 
 ### `input(prompt)`
 
 - This is used to take an input from the user in the console
-- Parameter - String, the prompt you want to send the user for their input
+- Parameter - String: the prompt you want to send the user for their input
 - Example: `input("What's your name? ");`
 
 ### `debug(boolean)`
 
 - This is used to enable debug mode, which just prints all returns to console
-- Parameter - Boolean
+- Parameter - Boolean: whether you want it on or of
 - Example: `debug(true);`
 
 ### `suppressDeprecated(boolean)`
 
 - This is used to suppress deprecation warning printing
-- Parameter - Boolean
+- Parameter - Boolean: whether you want it on or of
 - Example: `suppressDeprecated(true);`
 
 ### `random(bound)`
 
 - This gets a pseudo random integer between 0 and the bound
-- Parameter - Number- the max number you want
-- Returns Number: `5`
+- Parameter - Number: the maximum bound you want (exclusive)
+- Returns - Number: Example - `5`
 - Example: `random(10);`
 
 ### `getTime()`
 
 - This gets the current time as a string
-- Returns Number: `00:18:00`
+- Returns - Number: Example - `00:18:00`
 - Example: `getTime();`
 
 ### `getDirectory()`
 
 - This will get the current directory that the program is running in
-- Returns String: `"C:/Java/Arucas"`
+- Returns - String: Example - `"C:/Java/Arucas"`
 - Example: `getTime();`
 
 ### `len(value)`
 
 - Returns the length of a value passed in, works with strings and lists
-- Parameter - String/List/Map - any string or list or map
-- Returns Number: `34`
+- Parameter - String/List/Map: any string or list or map
+- Returns - Number: Example - `34`
 - Example: `len("What is the length of this string?");`
 
 ### `runThreaded(function, parameters)`
 
 - This will run a function on a separate thread
-- Parameters - Function, List - any function or lambda, a list of parameters (empty list if no parameters)
+- Parameters - Function, List: any function or lambda, a list of parameters (empty list if no parameters)
 - Examples: `runThreaded(fun(){ print("cool"); }, []);`, `runThreaded(fun(thing){ print(thing); }, ["cool"]`
 
 ### `readFile(path)`
 
 - This will read the contents of a file
-- Parameter - String - the path of the file
-- Returns String: `"Hi, this was written in a file!"`
+- Parameter - String: the path of the file
+- Returns - String: Example - `"Hi, this was written in a file!"`
 - Throws: `"There was an error reading the file: ..."`
 - Example: `readFile(getDirectory() + "/cool.arucas");`
 
 ### `writeFile(path, string)`
 
 - This will write a string to a file
-- Parameters - String, String - the path of the file, the string that you want to write
+- Parameters - String, String: the path of the file, the string that you want to write
 - Throws: `"There was an error writing the file: ..."`
 
 ### `sin(value)`
 
 - This is the sine function
-- Parameter - Number - any number (in radians)
-- Returns Number: `5`
+- Parameter - Number: any number (in radians)
+- Returns - Number: Example - `5`
 - Example: `pi = 3.1415926; length = sin(pi/2);` 
 
 ### `cos(value)`
 
 - This is the cosine function
-- Parameter - Number - any number (in radians)
-- Returns Number: `5`
+- Parameter - Number: any number (in radians)
+- Returns - Number: Example - `5`
 - Example: `pi = 3.1415926; length = cos(pi/2);` 
 
 ### `tan(value)`
 
 - This is the tangent function, or (sinθ/cosθ)
-- Parameter - Number - any number (in radians)
-- Returns Number: `5`
+- Parameter - Number: any number (in radians)
+- Returns - Number: Example - `5`
 - Example: `pi = 3.1415926; length = tan(pi/2);` 
 
 ### `arcsin(value)`
 
 - This is the inverse sine function
-- Parameter - Number - any number (in radians)
-- Returns Number: `1.570796`
+- Parameter - Number: any number (in radians)
+- Returns - Number: Example - `1.570796`
 - Example: `angle = arcsin(4/5);` 
 
 ### `arccos(value)`
 
 - This is the inverse cosine function
-- Parameter - Number - any number (in radians)
-- Returns Number: `1.570796`
+- Parameter - Number: any number (in radians)
+- Returns - Number: Example - `1.570796`
 - Example: `angle = arccos(4/5);` 
 
 ### `arctan(value)`
 
 - This is the inverse tangent function
-- Parameter - Number - any number (in radians)
-- Returns Number: `1.570796`
+- Parameter - Number: any number (in radians)
+- Returns - Number: Example - `1.570796`
 - Example: `angle = arctan(4/5);` 
 
 ### `cosec(value)`
 
 - This is (1/sinθ)
-- Parameter - Number - any number (in radians)
-- Returns Number: `5`
+- Parameter - Number: any number (in radians)
+- Returns - Number: Example - `5`
 - Example: `pi = 3.1415926; angle = cosec(pi/2);` 
 
 ### `sec(value)`
 
 - This is (1/cosθ)
-- Parameter - Number - any number (in radians)
-- Returns Number: `5`
+- Parameter - Number: any number (in radians)
+- Returns - Number: Example - `5`
 - Example: `pi = 3.1415926; angle = sec(pi/2);` 
 
 ### `cot(value)`
 
 - This is (cosθ/sinθ)
-- Parameter - Number - any number (in radians)
-- Returns Number: `5`
+- Parameter - Number: any number (in radians)
+- Returns - Number: Example - `5`
 - Example: `pi = 3.1415926; angle = cot(pi/2);` 
 
 ## Member Functions
@@ -305,20 +306,20 @@ These are member functions that apply to all values
 ### `Value.instanceOf(valueType)`
 
 - This allows you to check if a value is an instance of a ValueType
-- Parameter - String - name of a value
-- Returns Boolean: `false`
+- Parameter - String: name of a value
+- Returns - Boolean: Example - `false`
 - Example: `str = "string"; if (str.instanceOf("String")) { print("This is a string!"); }`
 
 ### `Value.copy()`
 
 - This allows you to copy a value
-- Returns - Any value - the value that you want to copy
+- Returns - Any value: the value that you want to copy
 - Example: `list = [1, 2]; newList = list.copy();`
 
 ### `Value.toString()`
 
 - This converts the current value into a string
-- Returns String - `"false"`
+- Returns - String: Example - `"false"`
 - Examples: `numberString = 9.toString();`, `listString = [1, 2, 3].toString();`
 
 ### String Member Functions
@@ -328,39 +329,40 @@ These are members that only apply to String values
 ### `String.toList()`
 
 - This converts a string to a list of single character strings
-- Returns List: `["h", "e", "l", "l", "o", " ", "w", "o", "r", "l", "d"]`
+- Returns - List: `["h", "e", "l", "l", "o", " ", "w", "o", "r", "l", "d"]`
 - Example: `"hello world".toList()`
 
 ### `String.replaceAll(regex, replacement)`
 
 - Returns a string that has had a regex been replaced
-- Parameters - String, String - the string you want to modify, the regex, the replacement
-- Returns String: `"this is random"`
+- Parameters - String, String: the string you want to modify, the regex, the replacement
+- Returns - String: Example - `"this is random"`
 - Example: `randomString = "this/is/random"; randomString = randomString.replaceAll("/", " ");`
 
 ### `String.uppercase()`
 
 - This will make the string uppercase
-- Returns String: `"HELLO WORLD"`
+- Returns - String: Example - `"HELLO WORLD"`
 - Example: `randomString = "this is random"; randomString = randomString.uppercase();`
 
 ### `String.lowercase()`
 
 - This will make the string lowercase
-- Returns String: `"hello world"`
+- Returns - String: Example - `"hello world"`
 - Example: `randomString = "THiS iS rANdOm"; randomString = randomString.lowercase();`
 
 ### `String.toNumber()`
 
 - This will try to convert a string to a number
-- Returns Number: `1000`
+- Returns - Number: Example - `1000`
 - Throws: `"Cannot parse ... as a NumberValue"`
 - Example: `randomString = "1000"; randomNumber = randomString.toNumber();`
 
 ### `String.formatted(listOfValues)`
 
 - This will format a string with the values you input, use `"%s"` in your string and any values will replace `"%s"` in order given in the list
-- Returns String: `"Hi James! Have a good day!"`
+- Parameter - List: the list of values you want to insert
+- Returns - String: Example - `"Hi James! Have a good day!"`
 - Throws: `"You are missing values to be formatted!"`
 - Example: `"Hi %s! Have a %s day!".formatted(["James", "good"]);`
 
@@ -371,37 +373,37 @@ These are members that only apply to numbers
 ### `Number.round()`
 
 - This will round the number to the nearest integer
-- Returns Number: `10`
+- Returns - Number: Example - `10`
 - Examples: `9.99.round();`, `number = 8.77; number = number.round();`
 
 ### `Number.ceil()`
 
 - This will always round the number up
-- Returns Number: `10`
+- Returns - Number: Example - `10`
 - Examples: `9.1.ceil();`, `number = 8.1; number = number.ceil();` 
 
 ### `Number.floor()`
 
 - This will always round the number down
-- Returns Number: `10`
+- Returns - Number: Example - `10`
 - Examples: `10.9.floor();`, `number = 8.77; number = number.floor();` 
 
 ### `Number.modulus(otherNumber)`
 
 - This will divide the number calling the method with the number passed as a paramter and return the remainder
-- Returns Number: `1`
-- Examples: `10.modulus(3);`, number = 10; `number = number.modulus(3);`
+- Returns - Number: Example - `1`
+- Examples: `10.modulus(3);`, `number = 10; number = number.modulus(3);`
 
 ### `Number.toRadians()`
 
 - This will take the number and convert it to radians (assuming your value was in degrees)
-- Returns Number: `3.145926`
-- Example: `180.toRandians();`
+- Returns - Number: Example - `3.145926`
+- Example: `180.toRadians();`
 
 ### `Number.toDegrees()`
 
 - This will take the number and convert it to degrees (assuming your value was in radians)
-- Returns Number: `180`
+- Returns - Number: Example - `180`
 - Example: `3.145926.toRandians();`
 
 ### List Member Functions
@@ -411,38 +413,38 @@ These are members that only apply to lists
 ### `List.getIndex(index)`
 
 - This will get the value of an index in a list, indexes start at 0
-- Parameter - Number - the index you want to get
-- Returns Value: `100`, `"this could be anything!"`, `["another list"]`
+- Parameter - Number: the index you want to get
+- Returns - Value: Examples - `100`, `"this could be anything!"`, `["another list"]`
 - Throws: `"Index is out of bounds"`
 - Example: `["very cool list"].getIndex(0);`
 
 ### `List.removeIndex(index)`
 
 - This will remove the value of an index in a list, it will return the value you removed
-- Parameter - Number - the index you want to remove
-- Returns Value: `100`, `"this could be anything!"`, `["another list"]`
+- Parameter - Number: the index you want to remove
+- Returns - Value: Examples - `100`, `"this could be anything!"`, `["another list"]`
 - Throws: `"Index is out of bounds"`
 - Example: `["very cool list"].removeIndex(0);`
 
 ### `List.append(value)`
 
 - This will append a Value to the end of the list
-- Parameter - Value - any value you want to add to the list
-- Returns List: `["foo", "bar"]`
+- Parameter - Value: any value you want to add to the list
+- Returns - List: Example - `["foo", "bar"]`
 - Example: `[].append("first!").append("second!");`
 
 ### `List.concat(otherList)`
 
 - This will concatenate two lists together
-- Parameter - List - the other list you want to concatenate with
-- Returns List: `["foo", "bar"]`
+- Parameter - List: the other list you want to concatenate with
+- Returns - List: Example - `["foo", "bar"]`
 - Example: `[].concat(["first", "second"]).concat(["third"]);` 
 
 ### `List.contains(value)`
 
 - This allows you to check wether a list contains a certain value
 - Parameter - Value - any value you want to check
-- Returns Boolean: `true`, `false`
+- Returns - Boolean: Examples - `true`, `false`
 - Example: `["sensei"].contains("sensei");`
 
 ### Map Member Functions
@@ -452,29 +454,29 @@ These are members that only apply to maps
 ### `Map.get(key)`
 
 - This will get the value for a key, cannot be `null`
-- Parameter - Value - any value that you want to get the value for
-- Returns Value: `"foo"`, `false`, `[]`
+- Parameter - Value: any value that you want to get the value for
+- Returns - Value: Examples - `"foo"`, `false`, `[]`
 - Throws: `"Cannot get null from a map"`
 - Example: `{1 : "one"}.get(1);`
 
 
 ### `Map.getKeys()`
 
--  This will return all the keys that are in the map
-- Returns List: `[1, 2, 3, 4]`
+- This will return all the keys that are in the map
+- Returns - List: Example - `[1, 2, 3, 4]`
 - Example: `{1 : "one", 2 : "two", 3 : "three", 4 : "four"}.getKeys();`
 
 ### `Map.getValues()`
 
 -  This will return all the values that are in the map
-- Returns List: `["one", "two", "three", "four"]`
+- Returns - List: Example - `["one", "two", "three", "four"]`
 - Example: `{1 : "one", 2 : "two", 3 : "three", 4 : "four"}.getKeys();`
 
 ### `Map.put(key, value)`
 
 - This will put a key and value into the map, cannot be null, will return the value that you put in
-- Parameters - Value, Value - first parameter being the key, second being any value
-- Returns Value: `"foo"`, `true`, `[]`
+- Parameters - Value, Value: first parameter being the key, second being any value
+- Returns - Value: Examples - `"foo"`, `true`, `[]`
 - Throws: `"Cannot put null into a map"`
 - Example: `map = {}; map.put(1, "one");`
 
@@ -482,23 +484,23 @@ These are members that only apply to maps
 ### `Map.putIfAbsent(key, value)`
 
 - This will put a key and value into the map, only if the key doesn't exist in the map already, cannot be null, will return the value that you put in
-- Parameters - Value, Value - first parameter being the key, second being any value
-- Returns Value: `"foo"`, `true`, `[]`
+- Parameters - Value, Value: first parameter being the key, second being any value
+- Returns - Value: Examples - `"foo"`, `true`, `[]`
 - Throws: `"Cannot put null into a map"`
 - Example: `map = {1, "one"}; map.putIfAbsent(1, "two");`
 
 ### `Map.putAll(anotherMap)`
 
 - This allows you to put all keys and values of a map into another map 
-- Parameter - Map - the map you want to merge
+- Parameter - Map: the map you want to merge
 - Example: `map = {1 : "one"}; map.putAll({2 : "two", 3 : "three"});`
 
 
 ### `Map.remove(key)`
 
 - This allows you to remove a key and value from a map
-- Parameter - Value - the key value that you want to remove from the map
-- Returns Value: `"foo"`, `false`, `[]`
+- Parameter - Value: the key value that you want to remove from the map
+- Returns - Value: Examples - `"foo"`, `false`, `[]`
 - Throws: `"Cannot remove null from a map"`
 - Example: `map = {1 : "one"}; map.remove(1);`
 
