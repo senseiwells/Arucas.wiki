@@ -302,145 +302,227 @@ Member functions are functions that you call off of other values, for example: `
 
 These are member functions that apply to all values
 
-### `instanceOf(valueType)`
+### `Value.instanceOf(valueType)`
 
 - This allows you to check if a value is an instance of a ValueType
 - Parameter - String - name of a value
 - Returns Boolean: `false`
 - Example: `str = "string"; if (str.instanceOf("String")) { print("This is a string!"); }`
 
-### `copy()`
+### `Value.copy()`
 
 - This allows you to copy a value
 - Returns - Any value - the value that you want to copy
 - Example: `list = [1, 2]; newList = list.copy();`
 
-### `toString()`
+### `Value.toString()`
 
 - This converts the current value into a string
-- Returns - String - the string representation of that value
+- Returns String - `"false"`
 - Examples: `numberString = 9.toString();`, `listString = [1, 2, 3].toString();`
 
 ### String Member Functions
 
+These are members that only apply to String values
+
+### `String.toList()`
+
+- This converts a string to a list of single character strings
+- Returns List: `["h", "e", "l", "l", "o", " ", "w", "o", "r", "l", "d"]`
+- Example: `"hello world".toList()`
+
+### `String.replaceAll(regex, replacement)`
+
+- Returns a string that has had a regex been replaced
+- Parameters - String, String - the string you want to modify, the regex, the replacement
+- Returns String: `"this is random"`
+- Example: `randomString = "this/is/random"; randomString = randomString.replaceAll("/", " ");`
+
+### `String.uppercase()`
+
+- This will make the string uppercase
+- Returns String: `"HELLO WORLD"`
+- Example: `randomString = "this is random"; randomString = randomString.uppercase();`
+
+### `String.lowercase()`
+
+- This will make the string lowercase
+- Returns String: `"hello world"`
+- Example: `randomString = "THiS iS rANdOm"; randomString = randomString.lowercase();`
+
+### `String.toNumber()`
+
+- This will try to convert a string to a number
+- Returns Number: `1000`
+- Throws: `"Cannot parse ... as a NumberValue"`
+- Example: `randomString = "1000"; randomNumber = randomString.toNumber();`
+
+### `String.formatted(listOfValues)`
+
+- This will format a string with the values you input, use `"%s"` in your string and any values will replace `"%s"` in order given in the list
+- Returns String: `"Hi James! Have a good day!"`
+- Throws: `"You are missing values to be formatted!"`
+- Example: `"Hi %s! Have a %s day!".formatted(["James", "good"]);`
+
 ### Number Member Functions
+
+These are members that only apply to numbers
+
+### `Number.round()`
+
+- This will round the number to the nearest integer
+- Returns Number: `10`
+- Examples: `9.99.round();`, `number = 8.77; number = number.round();`
+
+### `Number.ceil()`
+
+- This will always round the number up
+- Returns Number: `10`
+- Examples: `9.1.ceil();`, `number = 8.1; number = number.ceil();` 
+
+### `Number.floor()`
+
+- This will always round the number down
+- Returns Number: `10`
+- Examples: `10.9.floor();`, `number = 8.77; number = number.floor();` 
+
+### `Number.modulus(otherNumber)`
+
+- This will divide the number calling the method with the number passed as a paramter and return the remainder
+- Returns Number: `1`
+- Examples: `10.modulus(3);`, number = 10; `number = number.modulus(3);`
+
+### `Number.toRadians()`
+
+- This will take the number and convert it to radians (assuming your value was in degrees)
+- Returns Number: `3.145926`
+- Example: `180.toRandians();`
+
+### `Number.toDegrees()`
+
+- This will take the number and convert it to degrees (assuming your value was in radians)
+- Returns Number: `180`
+- Example: `3.145926.toRandians();`
 
 ### List Member Functions
 
+These are members that only apply to lists
+
+### `List.getIndex(index)`
+
+- This will get the value of an index in a list, indexes start at 0
+- Parameter - Number - the index you want to get
+- Returns Value: `100`, `"this could be anything!"`, `["another list"]`
+- Throws: `"Index is out of bounds"`
+- Example: `["very cool list"].getIndex(0);`
+
+### `List.removeIndex(index)`
+
+- This will remove the value of an index in a list, it will return the value you removed
+- Parameter - Number - the index you want to remove
+- Returns Value: `100`, `"this could be anything!"`, `["another list"]`
+- Throws: `"Index is out of bounds"`
+- Example: `["very cool list"].removeIndex(0);`
+
+### `List.append(value)`
+
+- This will append a Value to the end of the list
+- Parameter - Value - any value you want to add to the list
+- Returns List: `["foo", "bar"]`
+- Example: `[].append("first!").append("second!");`
+
+### `List.concat(otherList)`
+
+- This will concatenate two lists together
+- Parameter - List - the other list you want to concatenate with
+- Returns List: `["foo", "bar"]`
+- Example: `[].concat(["first", "second"]).concat(["third"]);` 
+
+### `List.contains(value)`
+
+- This allows you to check wether a list contains a certain value
+- Parameter - Value - any value you want to check
+- Returns Boolean: `true`, `false`
+- Example: `["sensei"].contains("sensei");`
+
 ### Map Member Functions
 
+These are members that only apply to maps
 
-### `replaceAll(string, regex, replacement)`
+### `Map.get(key)`
 
-- Returns a string that has had a regex been replaced
-- Parameters - String, String, String - the string you want to modify, the regex, the replacement
-- Example: `randomString = "this/is/random"; randomString = replaceAll(randomString, "/", " ");`
-
-### `uppercase(string)`
-
-- Returns the string but uppercase
-- Parameter - String - the string that you want to be converted
-- Example: `randomString = "this is random"; randomString = uppercase(randomString);`
-
-### `lowercase(string)`
-
-- Returns the string but lowercase
-- Parameter - String - the string that you want to be converted
-- Example: `randomString = "THiS iS rANdOm"; randomString = lowercase(randomString);`
+- This will get the value for a key, cannot be `null`
+- Parameter - Value - any value that you want to get the value for
+- Returns Value: `"foo"`, `false`, `[]`
+- Throws: `"Cannot get null from a map"`
+- Example: `{1 : "one"}.get(1);`
 
 
-### `stringToList(string)`
+### `Map.getKeys()`
 
-- Returns a list of characters from the string
-- Parameter - String - any string
-- Returns List: `["s", "t", "r", "i", "n", "g", " ", "T", "o", " ", "L", "i", "s", "t"]`
-- Example: `stringToList("stringToList");`
+-  This will return all the keys that are in the map
+- Returns List: `[1, 2, 3, 4]`
+- Example: `{1 : "one", 2 : "two", 3 : "three", 4 : "four"}.getKeys();`
 
-### `stringOf(value)`
+### `Map.getValues()`
 
-- Returns string of whatever value input
-- Parameter - Value - any value that you want a string of
-- Returns String: `"9008"`
-- Example: `stringOf(9008);`
+-  This will return all the values that are in the map
+- Returns List: `["one", "two", "three", "four"]`
+- Example: `{1 : "one", 2 : "two", 3 : "three", 4 : "four"}.getKeys();`
 
-### `numberOf(string)`
+### `Map.put(key, value)`
 
-- Returns number of a string
-- Parameter -  String - a number that is in string form
-- Returns Number: `8892`
-- Example: `numberOf("8892");`
+- This will put a key and value into the map, cannot be null, will return the value that you put in
+- Parameters - Value, Value - first parameter being the key, second being any value
+- Returns Value: `"foo"`, `true`, `[]`
+- Throws: `"Cannot put null into a map"`
+- Example: `map = {}; map.put(1, "one");`
 
-### `isNumber(value)`
 
-- This returns a boolean based on whether value is a number
+### `Map.putIfAbsent(key, value)`
 
-- Returns Boolean: `false`
-- Example: `isNumber("this is not a number");`
+- This will put a key and value into the map, only if the key doesn't exist in the map already, cannot be null, will return the value that you put in
+- Parameters - Value, Value - first parameter being the key, second being any value
+- Returns Value: `"foo"`, `true`, `[]`
+- Throws: `"Cannot put null into a map"`
+- Example: `map = {1, "one"}; map.putIfAbsent(1, "two");`
 
-### `isString(value)`
+### `Map.putAll(anotherMap)`
 
-- This returns a boolean based on whether value is a string
-- Parameter - Value - any value 
-- Returns Boolean: `true`
-- Example: `isString("this is a string");`
+- This allows you to put all keys and values of a map into another map 
+- Parameter - Map - the map you want to merge
+- Example: `map = {1 : "one"}; map.putAll({2 : "two", 3 : "three"});`
 
-### `isBoolean(value)`
 
-- This returns a boolean based on whether value is a boolean
-- Parameter - Value - any value 
-- Returns Boolean: `false`
-- Example: `isBoolean(80);`
+### `Map.remove(key)`
 
-### `isFunction(value)`
+- This allows you to remove a key and value from a map
+- Parameter - Value - the key value that you want to remove from the map
+- Returns Value: `"foo"`, `false`, `[]`
+- Throws: `"Cannot remove null from a map"`
+- Example: `map = {1 : "one"}; map.remove(1);`
 
-- This returns a boolean based on whether value is a function
-- Parameter - Value - any value 
-- Returns Boolean: `false`
-- Example: `isFunction(false);`
 
-### `isList(value)`
+### `Map.clear()`
 
-- This returns a boolean based on whether value is a list
-- Parameter - Value - any value 
-- Returns Boolean: `false`
-- Example: `isList(null);`
+- This will empty the map of all it's keys and values
+- Example: `map = {1 : "one", 2 : "two"}; map.clear();`
 
-### `getIndex(list, index)`
 
-- This is a list variable specific function, it returns the value at index of a list, index starts at 0
-- Parameters - List, Number- the list you want the index of, the index you want
-- Returns Value: `"foo"`
-- Throws `"Parameter 2 is out of bounds"`
-- Example: `var stringList = ["foo", "bar", "baz"]; getIndex(stringList, 0);`
-
-### `removeIndex(list, index)`
-
-- This is a list variable specific function, it removes a value from a list at index
-- Parameters - List, Number- the list you want to remove the index of, the index you want to remove
-- Returns Value: `"foo"`
-- Throws `"Parameter 2 is out of bounds"`
-- Example: `var stringList = ["foo", "bar", "baz"]; removeIndex(stringList, 0);`
-
-### `append(list, value)`
-
-- This is a list variable specific function, it allows you to add a value to a list
-- Parameters - List, Value - the list you want to append to, the value you want to append
-- Example: `var list = []; append(list, 3.14159);`
-
-### `concat(list, otherList)`
-
-- This is a list variable specific function, it allows you to concatenate two lists
-- Parameters - List, List - a list you want to concatenate, another list you want to concatenate
-- Returns List: `["foo", "bar", "baz"]`
-- Example: `var list1 = ["foo"]; var list2 = ["bar", "baz"]; concat(list1, list2);`
 ##
 
 ### Example code
 
+Running a file from command line:
+
+```kt
+run("directory/filename.arucas");
+```
+
 Loops 100 times printing numbers from 1 to 100:
 
-```
-var i = 0;
+```kt
+i = 0;
 
 while (i < 100) {
     i = i + 1;
@@ -450,42 +532,123 @@ while (i < 100) {
 
 Program that prints "Hello World" every second infinitely:
 
-```
+```kt
 while (true) {
     sleep(1000);
     print("Hello World");
 }
 ```
 
-Iterating through a list:
+Iterating through a list using `foreach`:
 
-```
-var i = 0;
-var list = ["value1", "value2", "value3", "value4", "value5"];
+```kt
+list = ["value1", "value2", "value3", "value4", "value5"];
 
-while(len(list) > i) {
-    var value = getIndex(list, i);
-    print(value);
-    i = i + 1;
+foreach (listVal : list) {
+	print(listVal);
 }
 ```
 
-Basic function that only adds to a list if value is a string:
+Basic function that takes a list and filters it for Strings:
 
-```
-var i = 0;
-const list = [true, "foo", 9, false, null, "bar"];
-var stringList = [];
+```kt
+list = [true, "foo", 9, false, null, "bar"];
+stringList = [];
 
-fun addToListIfString(value) {
-    if (isString(value)) -> append(stringList, value);
-}
-
-while(len(list) > i) {
-    var listValue = getIndex(list, i);
-    addToListIfString(listValue);
-    i = i + 1;
+foreach (listVal : list) {
+	if (listVal.instanceOf("String")) {
+		stringList.append(listVal);
+	}
 }
 
 print(stringList);
+```
+
+Simple program that takes an input from a user and prints it back out:
+
+```kt
+name = input("What is your name? ");
+
+print("Hi %s have a good day!".formatted(name));
+```
+
+Taking input from a user and storing it in a file:
+
+```kt
+personMap = { };  
+  
+while (true) {  
+    name = input("What is your name?");  
+    age = null;  
+    while (true) {  
+        age = input("How old are you?");  
+        try {  
+            age = age.toNumber();  
+            if (age > 100 or age < 5)   
+                throwRuntimeError("");  
+        }  
+        catch (e) {
+	        print("That is an invalid age!");
+	        continue;
+        }
+        break;  
+    }  
+    personMap.put(name, age);  
+    exit = input("Would you like to exit? (y/n)");  
+    if (exit == "y")
+        break;  
+}  
+  
+personMapString = personMap.toString().replaceAll("\\{", "").replaceAll("\\}", "").replaceAll(", ", "\n");  
+writeFile(getDirectory() + "/directory/personMap.txt", personMapString);  
+  
+print("Saved map to file");
+```
+
+Passing lambdas as parameters:
+
+```kt
+fun runWithDelay(seconds, function) {
+	milliseconds = seconds * 1000;
+	sleep(milliseconds);
+	function();
+}
+
+print("program started");
+
+runWithDelay(5, fun() {
+	print("lambda");
+});
+
+print("program finished");
+```
+
+Creating a schedule function:
+
+```kt
+/*
+So here we are just making a function with parameters milliseconds (Number) and function (Function)
+We then call the function `runThreaded` which will run our code on a separate thread
+`runThreaded` takes in a Function and a List (this is used to pass in parameters)
+So we just create a lambda with the parameters ms and func, and inside the lambda we tell it to
+sleep for ms and then call the func, we also have a list which allows us to pass in the parameters
+for ms and func. 
+*/
+
+fun schedule(milliseconds, function) {  
+    runThreaded(fun(ms, func) {   
+        sleep(ms);   
+        func();   
+    }, [milliseconds, function]);  
+}
+
+/*
+Now we can test to see if it works
+*/
+
+schedule(1000, fun() {  
+    print("This will print second!");  
+});  
+  
+print("This will print first!");
 ```
