@@ -172,6 +172,7 @@ All functions can Throw an error if you input the incorrect Value type
 
 - This is used to take an input from the user in the console
 - Parameter - String: the prompt you want to send the user for their input
+- Returns - String: Examples - `"pizza"`, `"sleep"`
 - Example: `input("What's your name? ");`
 
 ### `debug(boolean)`
@@ -313,7 +314,7 @@ These are member functions that apply to all values
 ### `Value.copy()`
 
 - This allows you to copy a value
-- Returns - Any value: the value that you want to copy
+- Returns - Value: Examples - `"foo"`, `false`, `[]`
 - Example: `list = [1, 2]; newList = list.copy();`
 
 ### `Value.toString()`
