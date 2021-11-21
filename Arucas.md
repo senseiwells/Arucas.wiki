@@ -545,7 +545,7 @@ Iterating through a list using `foreach`:
 list = ["value1", "value2", "value3", "value4", "value5"];
 
 foreach (listVal : list) {
-	print(listVal);
+    print(listVal);
 }
 ```
 
@@ -556,9 +556,9 @@ list = [true, "foo", 9, false, null, "bar"];
 stringList = [];
 
 foreach (listVal : list) {
-	if (listVal.instanceOf("String")) {
-		stringList.append(listVal);
-	}
+    if (listVal.instanceOf("String")) {
+	stringList.append(listVal);
+    }
 }
 
 print(stringList);
@@ -609,15 +609,15 @@ Passing lambdas as parameters:
 
 ```kt
 fun runWithDelay(seconds, function) {
-	milliseconds = seconds * 1000;
-	sleep(milliseconds);
-	function();
+    milliseconds = seconds * 1000;
+    sleep(milliseconds);
+    function();
 }
 
 print("program started");
 
 runWithDelay(5, fun() {
-	print("lambda");
+    print("lambda");
 });
 
 print("program finished");
