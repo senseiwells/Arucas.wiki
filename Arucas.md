@@ -77,7 +77,7 @@ There are 6 variable types that this language supports:
 - This is used for defining functions, or for defining lambdas. 
 - Example: 
   - `fun foo(bar) { print(bar); } foo("hi");`
-  - `fun () { print("this is a lambda"); }`
+  - `fun() { print("this is a lambda"); }`
 
 ### `return`
 
