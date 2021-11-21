@@ -217,7 +217,7 @@ All functions can Throw an error if you input the incorrect Value type
 
 - This will run a function on a separate thread
 - Parameters - Function, List: any function or lambda, a list of parameters (empty list if no parameters)
-- Examples: `runThreaded(fun(){ print("cool"); }, []);`, `runThreaded(fun(thing){ print(thing); }, ["cool"]`
+- Examples: `runThreaded(fun() { print("cool"); }, []);`, `runThreaded(fun(thing) { print(thing); }, ["cool"]);`
 
 ### `readFile(path)`
 
@@ -471,7 +471,7 @@ These are members that only apply to maps
 
 -  This will return all the values that are in the map
 - Returns - List: Example - `["one", "two", "three", "four"]`
-- Example: `{1 : "one", 2 : "two", 3 : "three", 4 : "four"}.getKeys();`
+- Example: `{1 : "one", 2 : "two", 3 : "three", 4 : "four"}.getValues();`
 
 ### `Map.put(key, value)`
 
