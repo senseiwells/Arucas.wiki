@@ -1,5 +1,6 @@
 
 
+
 # Welcome to the Arucas wiki!
 
 ### What is Arucas? 
@@ -130,12 +131,12 @@ There are 6 variable types that this language supports:
 ### `try`
 
 - This is used for a try block which is accompanied with a `catch` keyword, used in case the block may throw an error
-- Example: `try { (-2)^0.5; } catch (error) { print("This is an imaginary number!"); }`
+- Example: `try { null(); } catch (error) { print("You can't call null! It's not a function"); }`
 
 ### `catch`
 
 - This must be used with `try` at the end of the block. It has a parameter that will contain the error message, this will only catch `RuntimeError`s
-- Example: `try { (-2)^0.5; } catch (error) { print(error); }`
+- Example: `try { null(); } catch (error) { print(error); }`
 
 ## Basic Functions:
 
@@ -395,6 +396,12 @@ These are members that only apply to numbers
 - Returns - Number: Example - `1`
 - Examples: `10.modulus(3);`, `number = 10; number = number.modulus(3);`
 
+### `Number.absolute()`
+
+- This will convert the number to it's absolute value.
+- Returns - Number: Example: `10`
+- Example: `(-10).absolute();`
+
 ### `Number.toRadians()`
 
 - This will take the number and convert it to radians (assuming your value was in degrees)
@@ -406,6 +413,18 @@ These are members that only apply to numbers
 - This will take the number and convert it to degrees (assuming your value was in radians)
 - Returns - Number: Example - `180`
 - Example: `3.145926.toRandians();`
+
+### `Number.isNan()`
+
+- This will evaluate whether the number is not a number
+- Returns - Boolean: Examples - `true`, `false`
+- Example: `arccos(2).isNan();`
+
+### `Number.isInfinite()`
+
+- This will evaluate whether the number is infinite
+- Returns - Boolean: Examples - `true`, `false`
+- Example: `(10/0).isInfinite();`
 
 ### List Member Functions
 
@@ -447,6 +466,19 @@ These are members that only apply to lists
 - Parameter - Value - any value you want to check
 - Returns - Boolean: Examples - `true`, `false`
 - Example: `["sensei"].contains("sensei");`
+
+### `List.containsAll(otherList)`
+
+- This will check whether a list contains all of the values in another list
+- Parameter - ListValue: Exmamples - `[1, 2]`, `["foo", "bar"]`
+- Returns - Boolean: Examples: `true`, `false`
+- Example: `["foo", "bar", "baz"].containsAll(["foo", "baz"]);`
+
+### `List.isEmpty()`
+
+- This will check whether the list is empty of not
+- Returns - Boolean: Examples: `true`, `false`
+- Example: `[].isEmpty();`
 
 ### Map Member Functions
 
