@@ -1,6 +1,7 @@
 
 
 
+
 # Welcome to the Arucas wiki!
 
 ### What is Arucas? 
@@ -234,6 +235,20 @@ All functions can Throw an error if you input the incorrect Value type
 - Parameters - String, String: the path of the file, the string that you want to write
 - Throws: `"There was an error writing the file: ..."`
 
+### `createDirectory(path)`
+
+- This will create directories to the specified path
+- Parameters - String: the path of the directories
+- Returns - Boolean: Example - `true`, `false`
+- Example: `createDirectory("D:/new/directory");`
+
+### `doesFileExist(path)`
+
+- This will check whether a file exists in a path
+- Parameters - String: the path of the file
+- Returns - Boolean: Example - `true`, `false`
+- Example: `doesFileExist("D:/cool/doesNotExist");`
+
 ### `sin(value)`
 
 - This is the sine function
@@ -323,6 +338,12 @@ These are member functions that apply to all values
 - This converts the current value into a string
 - Returns - String: Example - `"false"`
 - Examples: `numberString = 9.toString();`, `listString = [1, 2, 3].toString();`
+
+### `Value.getValueType()`
+
+- This gets the value type
+- Returns - String: Examples - `"String"`, `"Number"`
+- Example: `[].getValueType();`, `"foo".getValueType();`
 
 ### String Member Functions
 
@@ -661,14 +682,14 @@ print("program finished");
 Creating a schedule function:
 
 ```kt
-/*
-So here we are just making a function with parameters milliseconds (Number) and function (Function)
-We then call the function `runThreaded` which will run our code on a separate thread
-`runThreaded` takes in a Function and a List (this is used to pass in parameters)
-So we just create a lambda with the parameters ms and func, and inside the lambda we tell it to
-sleep for ms and then call the func, we also have a list which allows us to pass in the parameters
-for ms and func. 
-*/
+/**
+ * So here we are just making a function with parameters milliseconds (Number) and function (Function)
+ * We then call the function `runThreaded` which will run our code on a separate thread
+ * `runThreaded` takes in a Function and a List (this is used to pass in parameters)
+ * So we just create a lambda with the parameters ms and func, and inside the lambda we tell it to
+ * sleep for ms and then call the func, we also have a list which allows us to pass in the parameters
+ * for ms and func. 
+ */
 
 fun schedule(milliseconds, function) {  
     runThreaded(fun(ms, func) {   
@@ -678,12 +699,132 @@ fun schedule(milliseconds, function) {
 }
 
 /*
-Now we can test to see if it works
-*/
+ Now we can test to see if it works
+ */
 
 schedule(1000, fun() {  
     print("This will print second!");  
 });  
   
 print("This will print first!");
+```
+
+Here's an example of a Util file:
+
+```kt
+/**  
+ * Here are some utils for lists  
+ */  
+  
+fun throwIfNot(value, type) {  
+    if (!value.instanceOf(type)) {  
+        throwRuntimeError("required %s found %s".formatted(type, value.getValueType()));  
+    }  
+}  
+  
+return {  
+    // This returns a value at a random index in the list  
+    "random" : fun(list) {  
+        throwIfNot(list, "List");  
+        if (list.isEmpty()) {  
+            return null;  
+        }  
+        index = random(len(list));  
+        return list.getIndex(index);  
+    },  
+    // This returns a shuffled list  
+    "shuffle" : fun(list) {  
+        throwIfNot(list, "List");  
+        newList = [];  
+        foreach (value : list) {  
+            newList.insert(value, random(len(newList) + 1));  
+        }  
+        return newList;  
+    },  
+    // This returns a remapped list  
+    "remap" : fun(list, function) {  
+        throwIfNot(list, "List");  
+        throwIfNot(function, "Function");  
+        newList = [];  
+        foreach (value : list) {  
+            newList.append(function(value));  
+        }  
+        return newList;  
+    },  
+    // This returns a filtered list  
+    "filter" : fun(list, function) {  
+        throwIfNot(list, "List");  
+        throwIfNot(function, "Function");  
+        newList = [];  
+        foreach (value : list) {  
+            boolean = function(value);  
+            if (!boolean.instanceOf("Boolean")) {  
+                throwRuntimeError("Function should return boolean");  
+            }  
+            if (boolean) {  
+                newList.append(value);  
+            }  
+        }  
+        return newList;  
+    },  
+    // This returns a list with only unique values  
+    "unique" : fun(list) {  
+        throwIfNot(list, "List");  
+        newList = [];  
+        foreach (value : list) {  
+            if (!newList.contains(value)) {  
+                newList.append(value);  
+            }  
+        }  
+        return newList;  
+    },  
+    // This returns a list with values that are in both lists  
+    "similarities" : fun(list, otherList) {  
+        throwIfNot(list, "List");  
+        throwIfNot(otherList, "List");  
+        newList = [];  
+        foreach (value : list) {  
+            if (otherList.contains(value) && !newList.contains(value)) {  
+                newList.append(value);  
+            }  
+        }  
+        return newList;  
+    },  
+    // This return the first index of a value  
+    "index" : fun(list, value) {  
+        throwIfNot(list, "List");  
+        i = 0;  
+        while (i < len(list)) {  
+            if (list.getIndex(i) == value) {  
+                return i;  
+            }  
+            i++;  
+        }  
+        return -1;  
+    },  
+    // This returns all of the indexes for a value  
+    "indexes" : fun(list, value) {  
+        throwIfNot(list, "List");  
+        i = 0;  
+        indexes = [];  
+        while (i < len(list)) {  
+            if (list.getIndex(i) == value) {  
+                indexes.append(i);  
+            }  
+            i++;  
+        }  
+        return indexes;  
+    }  
+};
+```
+
+^ This will basically just always return a map of functions when it is run so to be able to use these functions from a different file we can do this:
+```kt
+// You would change this directory to where ever you have your Util file
+listUtils = run(getDirectory() + "/src/test/resources/code/ListUtils.arucas");
+
+shuffle = listUtils.get("shuffle");
+list = [1, 2, 3, 4, 5, 6, 7, 8];
+
+print(shuffle(list));
 ```
