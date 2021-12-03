@@ -207,7 +207,7 @@ All functions can Throw an error if you input the incorrect Value type
 - This will get the current directory that the program is running in
 - Returns - String: the path of the directory
 	- Example - `"C:/Java/Arucas"`
-- Example: `getTime();`
+- Example: `getDirectory();`
 
 ### `len(value)`
 
