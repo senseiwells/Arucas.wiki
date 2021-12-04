@@ -413,6 +413,13 @@ These are members that only apply to String values
 - Throws: `"You are missing values to be formatted!"`
 - Example: `"Hi %s! Have a %s day!".formatted(["James", "good"]);`
 
+### `String.containsString(otherString)`
+
+- This will check whether the string contains another string within it
+- Parameter - String: another string
+- Returns - Boolean: whether the string contained the other string
+- Example: `"coolwords".containsString("words");`
+
 ### Number Member Functions
 
 These are members that only apply to numbers
