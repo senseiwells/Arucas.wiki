@@ -1,4 +1,5 @@
 
+
 # Welcome to the Arucas wiki!
 
 ### What is Arucas? 
@@ -150,6 +151,12 @@ All functions can Throw an error if you input the incorrect Value type
 - Parameter - String: as a file path 
 - Example: `run("E:/foo/bar.acuras");`
 
+### `runFromString(string)`
+
+- This allows you execute code directly from a string
+- Parameter - String: the code you would like to execute
+- Example: `runFromString("pi = 3.14; print(pi)");`
+
 ### `stop()`
 
 - This is used to stop a program
@@ -222,6 +229,12 @@ All functions can Throw an error if you input the incorrect Value type
 - This will run a function on a separate thread
 - Parameters - Function, List: any function or lambda, a list of parameters (empty list if no parameters)
 - Examples: `runThreaded(fun() { print("cool"); }, []);`, `runThreaded(fun(thing) { print(thing); }, ["cool"]);`
+
+### `callFunctionWithList(function, parameters)`
+
+- This allows you to call a function with a list of values as arguments, similar to `runThreaded` but no on a separate thread
+- Parameters - Function, List: any function or lambda, a list of parameters (empty list if no parameters)
+- Examples: `callFunctionWithList(print, ["cool"]);`
 
 ### `readFile(path)`
 
