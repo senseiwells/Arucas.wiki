@@ -232,7 +232,7 @@ All functions can Throw an error if you input the incorrect Value type
 
 ### `callFunctionWithList(function, parameters)`
 
-- This allows you to call a function with a list of values as arguments, similar to `runThreaded` but no on a separate thread
+- This allows you to call a function with a list of values as arguments, similar to `runThreaded` but not on a separate thread
 - Parameters - Function, List: any function or lambda, a list of parameters (empty list if no parameters)
 - Examples: `callFunctionWithList(print, ["cool"]);`
 
