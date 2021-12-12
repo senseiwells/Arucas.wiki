@@ -1,5 +1,3 @@
-
-
 # Welcome to the Arucas wiki!
 
 ### What is Arucas? 
@@ -88,54 +86,149 @@ There are 6 variable types that this language supports:
 ### `if`
 
 - This is used to evaluate a conditional statement
-- Examples: `if (true) { print("bar"); }`
+- Examples: `if (true) print("bar");`
 
 ### `else`
 
 - This is used to further evaluate a conditional statement following an `if`, can also be used in conjuction with `if`
   for an `else if` statement
-- Examples: `if (false) { print("foo"); } else if (false) { print("bar"); } else { print("baz"); }`
+- Examples: 
+```kt
+if (false) { 
+    print("foo"); 
+} 
+else if (false) { 
+    print("bar"); 
+} 
+else { 
+    print("baz"); 
+}
+```
 
 ### `while`
 
 - This is used to loop while evaluating a conditional statement
-- Example: `while (true) { print("This infinite loop with crash"); }`
+- Example: 
+```kt
+while (true) { 
+    print("This infinite loop with crash"); 
+}
+```
 
 ### `foreach`
 
 - This is used to iterate the values in a list
-- Example: `list = [1, 2, 3, 4]; number = 0; foreach (listValue : list) { number = number + listValue; }`
+- Example: 
+```kt
+list = [1, 2, 3, 4]; 
+number = 0; 
+foreach (listValue : list) { 
+    number = number + listValue; 
+}
+```
 
 ### `continue`
 
-- This keyword is used to return to the top of the loop in a `while` loop
+- This keyword is used to return to the top of the loop
 - Example: `continue;`
 
 ### `break`
 
-- This is used to break out of a loop
+- This is used to break out of a loop, or a switch statement
 - Example: `break;`
 
 ### `{`
 
 - This is used to create a scope block that can contain multiple lines, you can also have empty scopes.
 - Anything defined inside a scope can only be accessed within the scope, unless for example a variable is defined outside of the scope and you assign it inside the scope it will assign to the variable outside the scope.
-- Example: `fun example() { print("foo"); print("bar"); print("baz"); }`
+- Example: 
+```kt
+fun example() { 
+    print("foo"); print("bar"); print("baz"); 
+}
+```
 
 ### `}`
 
 - This is used after the ending of your code block to close it off
-- Example: `fun example() { print("foo"); print("bar"); print("baz"); }`
+- Example: 
+```kt
+fun example() { 
+    print("foo"); print("bar"); print("baz"); 
+}
+```
 
 ### `try`
 
 - This is used for a try block which is accompanied with a `catch` keyword, used in case the block may throw an error
-- Example: `try { null(); } catch (error) { print("You can't call null! It's not a function"); }`
+- Example: 
+```kt
+try { 
+    null(); 
+} 
+catch (error) { 
+    print("You can't call null! It's not a function"); 
+}
+```
 
 ### `catch`
 
 - This must be used with `try` at the end of the block. It has a parameter that will contain the error message, this will only catch `RuntimeError`s
-- Example: `try { null(); } catch (error) { print(error); }`
+- Example: 
+```kt
+try { 
+    null(); 
+} 
+catch (error) { 
+    print(error); 
+}
+```
+
+### `switch`
+
+- This allows you to make switch statements which matches values, only Strings and Numbers can be matched
+- Example:
+```kt
+switch (1) {
+    case 1 -> { }
+}
+```
+
+### `case`
+
+- This is used inside of a switch statement to match values, can match multiple values
+- Example:
+```kt
+switch (1) {
+    case 1, 2, 3 -> {
+        print("One, Two, or Three!");
+    }
+    case 4 -> {
+        print("Four!");
+    }
+    case 10 -> {
+        print("Ten!");
+    }
+}
+```
+
+### `default`
+
+- This is used inside of a switch statement to define a default branch, this will get run if it doesn't get matched with other values
+- Example:
+```kt
+switch ("foo") {
+    case "bar" -> {
+        // Do something
+    }
+    case "baz" -> {
+        // Do something else
+    }
+    default -> {
+        print("Did not match");
+    }
+}
+```
 
 ## Basic Functions:
 
@@ -426,7 +519,7 @@ These are members that only apply to String values
 - Throws: `"You are missing values to be formatted!"`
 - Example: `"Hi %s! Have a %s day!".formatted(["James", "good"]);`
 
-### `String.containsString(otherString)`
+### `String.containsString(otherString)` or `String.contains(otherString)`
 
 - This will check whether the string contains another string within it
 - Parameter - String: another string
@@ -504,7 +597,7 @@ These are members that only apply to numbers
 
 These are members that only apply to lists
 
-### `List.getIndex(index)`
+### `List.getIndex(index)` or `List.get(index)`
 
 - This will get the value of an index in a list, indexes start at 0
 - Parameter - Number: the index you want to get
@@ -513,7 +606,7 @@ These are members that only apply to lists
 - Throws: `"Index is out of bounds"`
 - Example: `["very cool list"].getIndex(0);`
 
-### `List.removeIndex(index)`
+### `List.removeIndex(index)` or `List.remove(index)`
 
 - This will remove the value of an index in a list, it will return the value you removed
 - Parameter - Number: the index you want to remove
@@ -629,6 +722,11 @@ These are members that only apply to maps
 
 - This will empty the map of all it's keys and values
 - Example: `map = {1 : "one", 2 : "two"}; map.clear();`
+
+### `Map.isEmpty()`
+
+- This will return whether the map is empty
+- Example: `{ }.isEmpty();`
 
 
 ##
