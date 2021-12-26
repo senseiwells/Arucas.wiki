@@ -321,7 +321,25 @@ All functions can Throw an error if you input the incorrect Value type
 
 - This will run a function on a separate thread
 - Parameters - Function, List: any function or lambda, a list of parameters (empty list if no parameters)
+- Returns - Number: the thread id, this can be used to stop the thread
 - Examples: `runThreaded(fun() { print("cool"); }, []);`, `runThreaded(fun(thing) { print(thing); }, ["cool"]);`
+
+### `stopThread(threadId)`
+
+- This will interupt a thread 
+- Parameter - Number: the thread id of the thread you want to stop
+- Throws: `"No thread with id ..."` or `"Thread is not alive"`
+- Example:
+```
+threadId = runThreaded(fun() {
+    while (true) {
+        print("RUNNING");
+        sleep(50);
+    }
+}, []);
+sleep(100);
+stopThread(threadId);
+```
 
 ### `callFunctionWithList(function, parameters)`
 
@@ -343,6 +361,7 @@ All functions can Throw an error if you input the incorrect Value type
 - This will write a string to a file
 - Parameters - String, String: the path of the file, the string that you want to write
 - Throws: `"There was an error writing the file: ..."`
+- Example: `writeFile(getDirectory() + "/cool.arucas", "print('cool');");`
 
 ### `createDirectory(path)`
 
@@ -359,6 +378,15 @@ All functions can Throw an error if you input the incorrect Value type
 - Returns - Boolean: whether the file exists
 	- Example - `true`, `false`
 - Example: `doesFileExist("D:/cool/doesNotExist");`
+
+### `getFileList(path)`
+
+- This will return a list of file names in a path
+- Parameters - String: the path of the directory
+- Returns - List: list of file names
+	- Example: `["clientscript.arucas", "foo.arucas"]`
+- Throws: `"Could not find any files"`
+- Example: `fileList = getFileList("D:/cool/readDirectory");`
 
 ### `sin(value)`
 
