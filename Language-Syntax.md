@@ -38,7 +38,7 @@ Arucas provides 6 object types that you are able to create with literals, these 
 
 `&&` - This is the logical AND
 
-`||` - This is the logival OR
+`||` - This is the logical OR
 
 `!` - This is the logical NOT
 
