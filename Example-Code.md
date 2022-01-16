@@ -128,11 +128,9 @@ Creating a schedule function:
 ```kt
 /**
  * So here we are just making a function with parameters milliseconds (Number) and function (Function)
- * We then call the function `runThreaded` which will run our code on a separate thread
- * `runThreaded` takes in a Function and a List (this is used to pass in parameters)
- * So we just create a lambda with the parameters ms and func, and inside the lambda we tell it to
- * sleep for ms and then call the func, we also have a list which allows us to pass in the parameters
- * for ms and func. 
+ * We then call the function `Thead.runThreaded` which will run our code on a separate thread
+ * `runThreaded` takes in a Function (and a String, if you want to name the thread)
+ * So we just create a lambda, and inside the lambda we tell it to sleep for ms and then call the func.
  */
 
 fun schedule(milliseconds, function) {  
