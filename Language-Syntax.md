@@ -1,4 +1,3 @@
-
 # Language Syntax
 
 ## Literals
@@ -68,7 +67,7 @@ You are able to make comments in your code that the compiler will ignore.
 ## Keywords:
 
 
-#### `{` and `}` 
+### `{` and `}` 
 
 - These are used to define scopes, or code blocks
 - Scopes can contain multiple lines of code inside then and usually is idented to visually show it's in a different scope. Any variables initialised inside of a scope cannot be accessed outside of that scope, but variables defined outside of the scope can be accessed and assigned inside of that scope, scopes can be used independantly as well as with other statements.
@@ -86,7 +85,7 @@ outside = 9;
 outside = inside;
 ```
 
-#### `fun` 
+### `fun` 
 
 - This is used for defining functions
 - Functions can have parameters, however functions outside of classes cannot be overloaded, overloaded functions can not be delegated. Functions are called by having their name followed by two brackets.
@@ -113,7 +112,7 @@ fun doSomething()
 }
 ```
 
-#### `return` 
+### `return` 
 
 - This is for escaping out of a function or file
 - You are able to return a value, however this is not required. If there is no return statement in a function it will automatically return `null`, you can also return a value out of a file.
@@ -127,7 +126,7 @@ fun doSomething() {
 return doSomething();
 ```
 
-#### `if`, `else if`, and `else` 
+### `if`, `else if`, and `else` 
 
 - These are for evaluating boolean expressions
 - You cannot have `else if`s and `else` without an `if`, if one of these has an expression evaluates to true the code inside of their code block will be executed, and the rest will be ignored.
@@ -145,7 +144,7 @@ else {
 }
 ```
 
-#### `switch`, `case`, and `default` 
+### `switch`, `case`, and `default` 
 
 - These are for matching strings and numbers
 - Using a switch statement is much better when you have a large number of strings or numbers to evaluate, you can have multiple values for each case. The default case is run if the inputted value matches none of the cases, but a default case is not required.
@@ -167,7 +166,7 @@ switch (number) {
 }
 ```
 
-#### `while` 
+### `while` 
 
 - This is for creating a simple loop
 - `while` evaluates a boolean expression similar to `if`, and if it evaluates to `true` then it will execute the code inside, and then go back to the top and repeat the process until it evaluates to `false`.
@@ -185,7 +184,7 @@ while (i < 10) {
 }
 ```
 
-#### `for` 
+### `for` 
 
 - This is for creating an iteration loop
 - `for` takes in three expressions, the first will only be executed once at the start, the second is similar to the condition in a while loop, and the third gets executed every time the `for` loop completes.
@@ -207,7 +206,7 @@ for (i = 0; i < len(list); i++) {
 }
 ```
 
-#### `foreach` 
+### `foreach` 
 
 - This is for iterating over the values in a lists
 - `foreach` this is similar to the Java enhanced for loop, you have an identifier which will hold your value and the desired list that you want to iterate over.
@@ -221,7 +220,7 @@ for (value : list) {
 }
 ```
 
-#### `continue` 
+### `continue` 
 
 - This allows you to return to the top of a loop
 
@@ -235,7 +234,7 @@ for (i = 0; i < 10; i++) {
 }
 ```
 
-#### `break` 
+### `break` 
 
 - This allows you to escape a loop or case statement
 
@@ -262,7 +261,7 @@ switch ("foo") {
 }
 ```
 
-#### `try` and `catch` 
+### `try` and `catch` 
 
 - These are used to handle exceptions
 
@@ -278,7 +277,7 @@ catch(error) {
 }
 ```
 
-#### `class` 
+### `class` 
 
 - This is used to define a `class`
 - Classes allow for encapsulation, wrapping other objects (values) into a single object, this class defines that single object and what that object is able to do. 
@@ -299,7 +298,7 @@ class Example {
 }
 ```
 
-#### `var` 
+### `var` 
 
 - This is used for declaring variables inside classes
 - The var keyword can be used for `static` an non-`static` variables.
@@ -313,7 +312,7 @@ class Example {
 }
 ```
 
-#### `.` 
+### `.` 
 
 - This is used to access members of an object
 - This can be used on `class` names for `static` members or on an object for the object members.
@@ -335,7 +334,7 @@ print(example.number);
 example.printNumber();
 ```
 
-#### `this` 
+### `this` 
 
 - This is used for refering to itself inside a class
 - `this` is passed in internally, and you will have access to it inside a class constructor, method, or operator method, `this` allows you to refer to all of the members inside of your class, you can assign, access, or call them.
@@ -355,7 +354,7 @@ class Example {
 }
 ``` 
 
-#### `new` 
+### `new` 
 
 - This is used to construct a new object
 - This is used for custom classes, as the built in objects cannot be constructed, as they have literals. This will return a new instance of that object.
@@ -376,7 +375,7 @@ defaultExample = new Example();
 myExample = new Example(20);
 ```
 
-#### `operator` 
+### `operator` 
 
 - This allows you to override operator methods for an object
 - An important thing to note about this is that it will be the left side's operator method that will get used, for example `a + b` would result in `a`'s plus operator getting called not `b`'s. Whereas `b + a` would result in `b`'s plus operator getting called not `a`'s
@@ -410,7 +409,7 @@ equalsExample = example == 10; // this would return true
 errorExample = 10 + example; 
 ``` 
 
-#### `static` 
+### `static` 
 
 - This lets you define `static` members, methods, and initialisers in a class
 - `static` members and methods can be access without an instance of the class. And a `static` initialiser will run when the class is evaluated, `static` methods can be overloaded. `static` members are access by typing the `class` name followed by a `.` and then the member name.
