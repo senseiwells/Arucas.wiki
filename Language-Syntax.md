@@ -140,7 +140,7 @@ else {
 }
 ```
 
-`switch`, `case`, and `default` - These are for matching strings and numbers
+#### `switch`, `case`, and `default` - These are for matching strings and numbers
 
 - Using a switch statement is much better when you have a large number of strings or numbers to evaluate, you can have multiple values for each case. The default case is run if the inputted value matches none of the cases, but a default case is not required.
 
