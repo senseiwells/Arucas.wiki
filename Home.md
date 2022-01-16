@@ -10,12 +10,12 @@ This is the wiki as of Arucas Version `v1.1.3`
 
 ## Wiki Pages
 
-> #### [Language Syntax]()
-> #### [Built-in Functions]()
-> #### [Built-in Classes]()
-> #### [Example Code]()
-> #### [Arucas API]()
+> #### [Language Syntax](https://github.com/senseiwells/Arucas/wiki/Language-Syntax)
+> #### [Built-in Functions](https://github.com/senseiwells/Arucas/wiki/Built-in-Functions)
+> #### [Built-in Classes](https://github.com/senseiwells/Arucas/wiki/Built-in-Classes)
+> #### [Example Code](https://github.com/senseiwells/Arucas/wiki/Example-Code)
+> #### [Arucas API](https://github.com/senseiwells/Arucas/wiki/Arucas-API)
 
 ## Old Wiki
 
-> #### [Arucas Wiki v1.1.2]()
+> #### [Arucas Wiki v1.1.2](https://github.com/senseiwells/Arucas/wiki/%5BOLD%5D-Arucas-v1.1.2)
