@@ -136,7 +136,7 @@ Creating a schedule function:
  */
 
 fun schedule(milliseconds, function) {  
-    runThreaded(fun() {   
+    Thread.runThreaded(fun() {   
         sleep(milliseconds);   
         function();   
     });  
