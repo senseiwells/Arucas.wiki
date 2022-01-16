@@ -215,7 +215,7 @@ Example:
 ```kt
 // this does the same as the previous for loop example, just more consise
 list = [4, 5, 2, 7];
-for (value : list) {
+foreach (value : list) {
     print(value);
 }
 ```
