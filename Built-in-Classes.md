@@ -662,6 +662,12 @@ All parameters for this class are expected to be Numbers
 - Returns - Number: the natural logarithm of the value
 - Example: `Math.log(7.3890560);`
 
+### `Math.log(base, value)`
+
+- This will calculate the logarithm with a set base of a value
+- Returns - Numer: the log with base of a value
+- Example: `Math.log(2, 2);`
+
 ### `Math.log10(value)`
 
 - This will calculate the logarithm with base 10 of a value
