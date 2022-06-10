@@ -1,3 +1,4 @@
+
 # Language Syntax
 
 ## Literals
@@ -34,6 +35,8 @@ Arucas provides 6 object types that you are able to create with literals, these 
 
 `--` - This decrements the value of a number by one
 
+`.` - This allows you to access members of a value
+
 ## Logical Operators:
 
 `&&` - This is the logical AND
@@ -41,6 +44,8 @@ Arucas provides 6 object types that you are able to create with literals, these 
 `||` - This is the logical OR
 
 `!` - This is the logical NOT
+
+`~` - This is the logical XOR
 
 `==` - This evaluates whether two objects are equal
 
@@ -55,6 +60,20 @@ Arucas provides 6 object types that you are able to create with literals, these 
 One thing to note for AND and OR is that the left side will always be evaluated first, and if it does not evaluate to `true` in case of AND, or `false` in the case of OR, the right side will not be evalutated.
 
 Another thing to note is that custom classes are able to override some of these operators changing their functionality, more information will be on this in the classes section.
+
+## Bitwise Operators:
+
+`&` - This is the bitwise AND
+
+`|` - This is the bitwise OR
+
+`~` - This is the bitwise XOR
+
+`>>` - Right bitshift
+
+`<<` - Left bitshift
+
+One thing to note is that the bitwise AND and OR also work for Booleans, however they do not short circuit, so in the case of AND if the left side was evaluated to `false` it would still evaluate the left side, and similarly OR will evaluate the right side even if the left was already `true`.
 
 ## Comments:
 
@@ -73,7 +92,7 @@ You are able to make comments in your code that the compiler will ignore.
 - Scopes can contain multiple lines of code inside then and usually is idented to visually show it's in a different scope. Any variables initialised inside of a scope cannot be accessed outside of that scope, but variables defined outside of the scope can be accessed and assigned inside of that scope, scopes can be used independantly as well as with other statements.
 
 Example:
-```kt
+```kotlin
 outside = 9;
 {
     // variable only defined inside this scope
@@ -91,7 +110,7 @@ outside = inside;
 - Functions can have parameters, however functions outside of classes cannot be overloaded, overloaded functions can not be delegated. Functions are called by having their name followed by two brackets.
 
 Examples:
-```kt
+```kotlin
 fun doSomething() {
     print("something");
 }
@@ -105,7 +124,7 @@ doSomething();
 
 A thing to note is that the language is not fussy with how you format you code, in terms of new lines and spaces. So formatting like this is considered valid:
 
-```kt
+```kotlin
 fun doSomething()
 {
     if (true) print("");
@@ -118,7 +137,7 @@ fun doSomething()
 - You are able to return a value, however this is not required. If there is no return statement in a function it will automatically return `null`, you can also return a value out of a file.
 
 Examples:
-```kt
+```kotlin
 fun doSomething() {
     return "something";
 }
@@ -132,7 +151,7 @@ return doSomething();
 - You cannot have `else if`s and `else` without an `if`, if one of these has an expression evaluates to true the code inside of their code block will be executed, and the rest will be ignored.
 
 Examples:
-```kt
+```kotlin
 if (false) { 
     print("foo"); 
 } 
@@ -146,14 +165,21 @@ else {
 
 ### `switch`, `case`, and `default` 
 
-- These are for matching strings and numbers
-- Using a switch statement is much better when you have a large number of strings or numbers to evaluate, you can have multiple values for each case. The default case is run if the inputted value matches none of the cases, but a default case is not required.
+- These are for matching values
+- Switch statements can compare a value to both literals and other expressions, similar to an if statement, you cannot have two of the same literal in the cases and the switch statement is evaluated from first case down to last case with literals being the first thing that is checked in each case. If the value does not match any cases it will run the default branch. You cannot have more than one default branch.
 
 Example:
-```kt
-number = 4;
+```kotlin
+fun getNum() {
+    return 1;
+}
+
+number = 1;
 switch (number) {
-    case 1, 2, 3 -> {
+    // Even though getNum comes before 1 the value
+    // will check against literals first, so in this
+    // case getNum will ne
+    case getNum(), 1, 2, 3 -> {
         print("low");
     }
     case 4, 5 -> { }
@@ -172,7 +198,7 @@ switch (number) {
 - `while` evaluates a boolean expression similar to `if`, and if it evaluates to `true` then it will execute the code inside, and then go back to the top and repeat the process until it evaluates to `false`.
 
 Examples:
-```kt
+```kotlin
 while (true) {
     print("This is an infinite loop");
 }
@@ -190,7 +216,7 @@ while (i < 10) {
 - `for` takes in three expressions, the first will only be executed once at the start, the second is similar to the condition in a while loop, and the third gets executed every time the `for` loop completes.
 
 Example:
-```kt
+```kotlin
 /* 
  * This example is exactly the same as the previous 
  * while loop example, just more consise
@@ -212,10 +238,10 @@ for (i = 0; i < len(list); i++) {
 - `foreach` this is similar to the Java enhanced for loop, you have an identifier which will hold your value and the desired list that you want to iterate over.
 
 Example:
-```kt
+```kotlin
 // this does the same as the previous for loop example, just more consise
 list = [4, 5, 2, 7];
-foreach (value : list) {
+for (value : list) {
     print(value);
 }
 ```
@@ -225,7 +251,7 @@ foreach (value : list) {
 - This allows you to return to the top of a loop
 
 Example:
-```kt
+```kotlin
 for (i = 0; i < 10; i++) {
     if (i == 3) {
         continue;
@@ -239,7 +265,7 @@ for (i = 0; i < 10; i++) {
 - This allows you to escape a loop or case statement
 
 Examples:
-```kt
+```kotlin
 for (i = 0; i < 10; i++) {
     if (i == 3) {
         break;
@@ -261,18 +287,27 @@ switch ("foo") {
 }
 ```
 
+### `throw`
+
+- This keyword is used to throw an error
+- You can only throw `Error`s, you can construct an `Error` by using the `Error` class, if these go uncaught they will crash the program.
+
+Example:
+```kotlin
+throw new Error("Something went wrong!", 540);
+```
+
 ### `try` and `catch` 
 
 - These are used to handle exceptions
-
-- `catch` can only catch `RuntimeError`s, the parameter will contain the error's message, if errors go uncaught they will crash the program.
+- `catch` can only catch `Error`s, the caught value will be of type `Error` which encapsulates the error message and possibly a value. If errors go uncaught they will crash the program.
 
 Example:
-```kt
+```kotlin
 try {
-    null();
+    throw null;
 }
-catch(error) {
+catch (error) {
     print(error);
 }
 ```
@@ -285,7 +320,7 @@ catch(error) {
 - You can initialise the class members in the constructor, or initialise them when you define them. If you do not define them they will default to being `null`.
 
 Example:
-```kt
+```kotlin
 class Example {
     var other1;
     var other2 = 10;
@@ -305,7 +340,7 @@ class Example {
 - These variables you define can be access using the `.` operator
 
 Examples:
-```kt
+```kotlin
 class Example {
     var pi = 3.14;
     var name = "sensei";
@@ -318,15 +353,19 @@ class Example {
 - This can be used on `class` names for `static` members or on an object for the object members.
 
 Example:
-```kt
+```kotlin
 class Example {
     var number = 10;
+    
+    // If there is no constructor
+    // Arucas generates a synthetic one
 
     fun printNumber() {
         print(this.number);
     }
 }
 
+// We are able to construct it with no parameters
 example = new Example();
 
 // these two do the same thing
@@ -340,7 +379,7 @@ example.printNumber();
 - `this` is passed in internally, and you will have access to it inside a class constructor, method, or operator method, `this` allows you to refer to all of the members inside of your class, you can assign, access, or call them.
 
 Example:
-```kt
+```kotlin
 class Example {
     var number = 10;
 
@@ -352,6 +391,14 @@ class Example {
         this.number = 10;
     }
 }
+
+e = new Example();
+// When we call a method on a value
+// it internally passes itself as a parameter
+// so you could think of it as resetNumber(e)
+// where inside the resetNumber function
+// e is referenced with the this keyword
+e.resetNumber();
 ``` 
 
 ### `new` 
@@ -360,10 +407,11 @@ class Example {
 - This is used for custom classes, as the built in objects cannot be constructed, as they have literals. This will return a new instance of that object.
 
 Examples:
-```kt
+```kotlin
 class Example {
     var number = 10;
     
+    // We have multiple constructors
     Example() { }
     
     Example(number) {
@@ -371,6 +419,7 @@ class Example {
     }
 }
 
+// Construction
 defaultExample = new Example();
 myExample = new Example(20);
 ```
@@ -382,7 +431,7 @@ myExample = new Example(20);
 - The operators that you can override are: `+`, `-`, `*`, `/`, `^`, `<`, `<=`, `>`, `>=`, `==`, and `!`
 
 Examples:
-```kt
+```kotlin
 class Example {
     var number = 10;
 
@@ -399,6 +448,7 @@ class Example {
     }
 }
 
+// Constructing the class using the new keyword
 example = new Example();
 
 plusExample = example + 10; // this would return 20
@@ -415,7 +465,7 @@ errorExample = 10 + example;
 - `static` members and methods can be access without an instance of the class. And a `static` initialiser will run when the class is evaluated, `static` methods can be overloaded. `static` members are access by typing the `class` name followed by a `.` and then the member name.
 
 Example:
-```kt
+```kotlin
 class Example {
     static var number = 10;
 
@@ -431,4 +481,76 @@ class Example {
         print("%s %s".formatted(prefix, Example.number)); 
     }
 }
+```
+
+`enum`
+
+- Enums are somwhat similar to classes, but they cannot be constructed and instead have static-like variables of the type that cannot be modified. Enums are great if you want constants that can also encapsulate other values.
+
+Example:
+```kotlin
+// Every enum by default has 2 static functions
+// Direction.values() and Direction.fromString(str)
+// they get all the values of the enum and convert
+// a string to a enum by name respectively. 
+enum Direction {
+    NORTH("North"),
+    // You can have brackets if you want
+    SOUTH(),
+    // Or not
+    EAST,
+    WEST("Wow");
+
+    Direction() {
+        // All enum values by default have
+        // 2 methods, getName and ordinal
+        // getting the name of the enum and the
+        // index of the enum respectively
+        this.prettyName = this.getName();
+    }
+    
+    /* Constructors are used when initialising
+     * the enum values, they can take any values
+     */
+    Direction(prettyName) {
+        this.prettyName = prettyName;
+    }
+
+    /* Not a good way to do this, should have
+     * opposite as a member variable but this is
+     * just an example.
+     */
+    fun getOpposite() {
+        switch(this) {
+            case Direction.NORTH -> return Direction.SOUTH;
+            case Direction.SOUTH -> return Direction.NORTH;
+            case Direction.EAST -> return Direction.WEST;
+            case Direction.WEST -> return Direction.EAST;
+        }
+    }
+}
+
+// Direction.NORTH = "Random Value!"; <-- This would crash
+// direction = new Direction(); <-- This would also crash
+print(Direction.NORTH.getOpposite());
+```
+
+`import` and `from`
+
+- These keywords allow you to import classes from other files.
+- Currently cyclical imports are not supported but usually you don't need two files importing eachother.
+
+```kotlin
+// Imports all classes from util.Internal file
+import * from util.Internal;
+// Only imports Collector class from util.Collection
+import Collector from util.Collection;
+// If you want to import your own file you must have it
+// inside your libraries folder, in Vanilla arucas this
+// is Users/user/.arucas/libs/
+
+// Since we are importing the Collector class we can not use it
+collector = Collector.of(1, 2, 3, 4, 5, 6);
+list = collector.filter(fun(value) { return value > 4; }).toList();
+print(list);
 ```
